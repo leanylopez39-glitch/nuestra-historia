@@ -1,0 +1,12 @@
+@media (min-width:800px){
+  #mapa{height:560px}
+  .recuerdo{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media (max-width:560px){
+  .hoja{padding:2rem 1.3rem}
+  #secciones button{padding:0 .35rem;font-size:.68rem}
+  #barra{padding-inline:.25rem;gap:.1rem}
+  #anterior,#siguiente{font-size:.75rem}
+  .paginas button{flex:1 1 40%}
+  .astro.principal{width:112px}
+}

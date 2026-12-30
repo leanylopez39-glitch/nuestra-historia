@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Nuestra historia · Elita y Juanma</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23D5AD72' d='M16 1l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital@0;1&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="cielo" aria-hidden="true"></div>
+<header id="barra">
+  <button id="inicio" aria-label="Volver al inicio">✦</button>
+  <nav id="secciones" aria-label="Secciones"></nav>
+  <button id="btnMusica" aria-expanded="false" aria-controls="panelMusica" aria-label="Música">♪</button>
+</header>
+<div id="panelMusica" hidden>
+  <button id="musicaOnOff" aria-pressed="false">Activar música</button>
+  <label>Volumen <input id="volumen" type="range" min="0" max="100" value="45"></label>
+</div>
+<main id="escena" tabindex="-1"></main>
+<footer id="pie">
+  <button id="anterior">← Anterior</button>
+  <div id="progreso"><span id="donde"></span><div class="riel"><i id="avance"></i></div></div>
+  <button id="siguiente">Siguiente →</button>
+</footer>
+<noscript><p style="padding:2rem">Activa JavaScript para recorrer nuestra historia.</p></noscript>
+<script src="js/textos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/movie.js"></script>
+<script src="js/book.js"></script>
+<script src="js/constellations.js"></script>
+<script src="js/future.js"></script>
+<script src="js/navigation.js"></script>
+</body>
+</html>

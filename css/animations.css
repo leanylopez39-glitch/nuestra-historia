@@ -1,0 +1,32 @@
+#cielo{position:fixed;inset:0;pointer-events:none}
+#cielo i{position:absolute;width:var(--t);height:var(--t);border-radius:50%;background:var(--marfil);animation:brillo 6s ease-in-out infinite}
+@keyframes brillo{0%,100%{opacity:.15}50%{opacity:.8}}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.entra>*{animation:aparece .9s ease both}
+.lento{animation:aparece 2s ease both}.lento2{animation:aparece 2s 1.2s ease both}.lento3{animation:aparece 2s 2.4s ease both}.lento4{animation:aparece 2s 5s ease both}
+.plano{display:flex;flex-direction:column;align-items:center;gap:1rem;animation:plano 9.5s ease both}
+.plano:has(h1){animation:aparece 3s ease both}
+@keyframes plano{0%{opacity:0;transform:scale(.97)}12%,88%{opacity:1}100%{opacity:0;transform:scale(1.03)}}
+#cuadro{width:100%}
+.en-pausa .plano{animation-play-state:paused}
+.luz{animation:brillo 4s ease-in-out infinite}
+.relato,.lamina{animation:aparece 1.4s .4s ease both}
+.lamina img{animation:zoom 14s ease-out both}
+@keyframes zoom{to{transform:scale(1.05)}}
+.cinco i{animation:aparece 1.5s ease both}
+.transforma{position:relative;width:150px;height:110px}
+.transforma i,.transforma b{position:absolute;inset:0;margin:auto}
+.transforma i{font-style:normal;font-size:3rem;color:var(--oro);display:grid;place-items:center;animation:seva 2.5s ease forwards}
+@keyframes seva{60%{transform:scale(1.4)}to{opacity:0;transform:scale(3)}}
+.transforma b{background:linear-gradient(90deg,var(--marfil) 48%,var(--marron) 50%,var(--marfil) 52%);border-radius:5px;animation:aparece 1.5s 2s ease both}
+.solapa{transition:transform 1.2s ease}.hojita{transition:transform 1.4s 1s ease}
+.abierta .solapa{transform:rotateX(180deg);z-index:0}
+.abierta .envelope span{opacity:0}
+.abierta .hojita{transform:translateY(-70px)}
+.abierta .envelope{animation:acerca 2.8s ease forwards}
+@keyframes acerca{60%{transform:scale(1)}to{transform:scale(1.25)}}
+.acercar{animation:aparece 1.8s ease both}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #cielo i{opacity:.5}.transforma i{display:none}
+}

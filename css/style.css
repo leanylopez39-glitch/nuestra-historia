@@ -1,0 +1,107 @@
+:root{--noche:#17172D;--profundo:#252844;--violeta:#66546B;--lavanda:#A69AAF;--marron:#765747;--marfil:#EBD6B5;--oro:#D5AD72;
+--titulo:'Cormorant Garamond',Georgia,serif;--texto:'Lora',Georgia,serif;--ui:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--noche);color:var(--marfil);font-family:var(--texto);line-height:1.75;min-height:100vh}
+body[data-sec="1"]{background:linear-gradient(180deg,#0e0e1f,var(--noche) 50%,var(--profundo)) fixed}
+body[data-sec="2"]{background:linear-gradient(170deg,var(--noche),#3a2c33) fixed}
+body[data-sec="3"]{background:radial-gradient(ellipse at 50% 30%,var(--profundo),#0d0d1c 75%) fixed}
+body[data-sec="4"]{background:linear-gradient(180deg,var(--noche),#2b2440 70%,#46344a) fixed}
+h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.4rem,8vw,4.4rem)}h2{font-size:clamp(1.9rem,5.5vw,2.8rem)}h3{font-size:1.5rem}
+button,summary,input{font-family:var(--ui);font-size:.85rem;cursor:pointer;color:inherit}
+button{background:none;border:0;min-height:44px}
+button:disabled{opacity:.25;cursor:default}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+#escena:focus{outline:0}
+#barra,#pie{position:fixed;left:0;right:0;z-index:10;display:flex;align-items:center;gap:.5rem;padding:.35rem .75rem;background:rgba(15,15,32,.94);color:var(--marfil)}
+#barra{top:0;justify-content:space-between;border-bottom:1px solid #d5ad7233}
+#pie{bottom:0;border-top:1px solid #d5ad7233;padding-bottom:calc(.35rem + env(safe-area-inset-bottom))}
+#inicio,#btnMusica{min-width:44px;color:var(--oro);font-size:1.2rem}
+#secciones{display:flex;gap:.2rem}
+#secciones button{padding:0 .6rem;border-bottom:2px solid transparent;font-size:.75rem}
+#secciones button[aria-current]{border-color:var(--oro);font-weight:600}
+#anterior,#siguiente{white-space:nowrap;padding:0 .4rem}
+#progreso{flex:1;text-align:center;font:.68rem/1.4 var(--ui);min-width:0}
+.riel{height:2px;background:#ffffff22;margin-top:4px}.riel i{display:block;height:100%;background:var(--oro);transition:width .6s}
+#panelMusica{position:fixed;top:54px;right:8px;z-index:11;background:var(--profundo);border:1px solid var(--oro);border-radius:12px;padding:.8rem;display:grid;gap:.4rem;font:.8rem var(--ui)}
+#panelMusica[hidden]{display:none}
+#escena{position:relative;z-index:1;padding:70px 16px 90px}
+.centro{min-height:calc(100vh - 160px);min-height:calc(100svh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.4rem;max-width:760px;margin:auto}
+.frase{font:italic 1.4rem/1.55 var(--titulo);max-width:34ch}
+.frase.grande{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.rotulo{font:600 .72rem var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--oro)}
+.nota{font:.8rem var(--ui);color:var(--lavanda);text-align:center}
+.boton{display:inline-block;border:1px solid var(--oro);border-radius:40px;padding:.7rem 1.8rem;background:#d5ad7218;letter-spacing:.05em}
+.boton:hover{background:var(--oro);color:var(--noche)}
+.boton.oscuro{color:#4a352a;border-color:var(--marron);display:block;margin:2rem auto 0}
+.boton.oscuro:hover{background:var(--marron);color:var(--marfil)}
+.suave{color:var(--lavanda);text-decoration:underline;text-underline-offset:4px;padding:0 .6rem}
+.controles{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.hoja{max-width:680px;margin:1rem auto;padding:2.4rem 2.6rem;border-radius:6px;text-align:center}
+.hoja p{margin-bottom:1.1rem}
+.cartel,.noche{background:#17172dcc;border:1px solid #d5ad7244}
+.papel{color:#3b2b24;background:#EBD6B5 radial-gradient(#76574722 1px,transparent 1.4px) 0 0/7px 7px;box-shadow:0 20px 50px #0008}
+.papel .rotulo{color:var(--marron)}
+.papel h2{margin-bottom:.6rem}
+.pagina p:not(.rotulo),.manuscrita p,.relato p{text-align:left}
+.especial{outline:1px solid var(--marron);outline-offset:-12px}
+.adorno{color:var(--marron);margin-bottom:1.2rem}
+.manuscrita{font:italic 1.38rem/1.65 var(--titulo)}
+.manuscrita.lora{font:1.05rem/2 var(--texto)}
+.sobre summary{display:inline-block;list-style:none;border:1px solid var(--marron);padding:1rem 2rem;border-radius:4px;background:#f4e6cc;margin-bottom:1.5rem}
+p.final-libro{font:italic 1.5rem var(--titulo);margin-top:2rem}
+.paginas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:2rem}
+.paginas button{border:1px solid currentColor;border-radius:30px;padding:0 1rem}
+.tapa{width:min(100%,400px);aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;padding:2rem;border-radius:6px 18px 18px 6px;background:linear-gradient(90deg,#14142a 0 18px,var(--profundo) 18px);border:1px solid var(--oro);box-shadow:inset 0 0 0 10px var(--profundo),inset 0 0 0 11px #d5ad7266,0 24px 50px #0009}
+.estrellita{color:var(--oro)}
+.indice{list-style:none;text-align:left}
+.indice button{width:100%;text-align:left;font:600 1.35rem var(--titulo);padding:.6rem 0;border-bottom:1px solid #76574755}
+.indice span{display:block;font:.65rem var(--ui);letter-spacing:.15em;text-transform:uppercase;color:var(--marron)}
+.arte{width:100%;max-width:520px;margin:.5rem 0}
+.arte .e{fill:#D5AD72;filter:drop-shadow(0 0 5px #D5AD72)}.arte .f{fill:#EBD6B5;opacity:.5}
+.arte .hilo{fill:none;stroke:#D5AD72;stroke-width:1.5;stroke-dasharray:6 5}
+.tiempo{list-style:none;text-align:left;margin-top:1.5rem;border-left:1px solid var(--oro)}
+.tiempo button{display:block;width:100%;text-align:left;padding:.7rem 0 .7rem 1.4rem;position:relative}
+.tiempo button::before{content:'✦';position:absolute;left:-.5em;color:var(--oro)}
+.tiempo b{font:600 1.35rem var(--titulo);display:block}
+.tiempo span{display:none;font:italic .95rem var(--texto);color:var(--lavanda)}
+.tiempo [aria-expanded="true"] span{display:block}
+.creditos .rotulo{margin-top:2.2rem}
+.continuara{margin-top:4rem;font-style:italic}
+.mapa-caja{max-width:1100px;margin:auto;text-align:center}
+#mapa{position:relative;height:1150px;margin:1rem auto}
+#mapa svg{position:absolute;inset:0;width:100%;height:100%}
+#mapa line{stroke:#D5AD72;stroke-width:1;opacity:.4}#mapa line.vista{opacity:.95;stroke-width:2}#mapa line.union{stroke-dasharray:4 6}
+.astro{position:absolute;transform:translate(-50%,-22px);width:64px;display:flex;flex-direction:column;align-items:center}
+.astro i{font-style:normal;font-size:1.3rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--oro);background:#17172d;text-shadow:0 0 10px var(--oro)}
+.astro.visto i{background:var(--oro);color:var(--noche);text-shadow:none}
+.astro span{font:.7rem var(--ui);color:var(--lavanda)}
+.astro.principal{width:128px}.astro.principal i{font-size:2rem}.astro.principal span{font:600 1.05rem/1.2 var(--titulo);color:var(--marfil)}
+.lista{margin:1rem 0 1.5rem}.lista button{display:block;margin:auto}
+.recuerdo{max-width:1050px;margin:1rem auto;display:grid;gap:1.5rem}
+.recuerdo header{text-align:center;grid-column:1/-1}
+.lamina{align-self:start;border:1px solid #d5ad7266;border-radius:10px;overflow:hidden;background:var(--profundo)}
+.lamina img{display:block;width:100%;height:auto}
+.lamina figcaption{display:none}
+.lamina.falta{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;font:.8rem/1.8 var(--ui);color:var(--lavanda)}
+.lamina.falta figcaption{display:block}
+.relato p{margin-bottom:1.1rem}
+.cinco{display:flex;align-items:center;width:min(100%,460px)}
+.cinco i{font-style:normal;font-size:2rem;color:var(--oro);text-shadow:0 0 18px var(--oro)}.cinco b{flex:1;height:1px;background:var(--oro)}
+.fecha{font:600 2.6rem var(--titulo);letter-spacing:.3em;color:var(--marron)}
+.dos{font-size:3.5rem;color:var(--oro);text-shadow:0 0 24px var(--oro)}.dos i{display:inline-block;font-style:normal;margin:0 .1em}
+.dos i+i{font-size:.8em;transform:translateY(-.5em)}
+.envelope{position:relative;width:230px;height:145px;margin-top:60px;filter:drop-shadow(0 0 30px #d5ad7277)}
+.envelope>*{position:absolute;inset:0}
+.envelope{background:var(--marron);border-radius:6px}
+.hojita{inset:10px 16px!important;background:var(--marfil);z-index:1}
+.frente{background:#c9ad85;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2;border-radius:6px}
+.solapa{background:#b89a74;clip-path:polygon(0 0,100% 0,50% 60%);z-index:3;transform-origin:top}
+.envelope span{display:grid;place-items:center;z-index:4;color:var(--noche);font-size:1.4rem;padding-top:22px}
+body.cerrado #barra,body.cerrado #pie{visibility:hidden}
+.astro.principal span{text-shadow:0 0 4px #0d0d1c,0 0 8px #0d0d1c,0 0 10px #0d0d1c;position:relative;z-index:1}
+.toma{position:relative;width:min(100%,760px);aspect-ratio:16/9;display:grid;place-items:center}
+.toma img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:10px}
+.toma:has(img) .arte{visibility:hidden}
+.portada-sinopsis{width:100%;height:auto;border-radius:8px;margin:1rem 0}
